@@ -1,19 +1,104 @@
-{\rtf1\ansi\ansicpg1252\cocoartf2821
-\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
-{\colortbl;\red255\green255\blue255;}
-{\*\expandedcolortbl;;}
-\paperw11900\paperh16840\margl1440\margr1440\vieww51000\viewh18200\viewkind0
-\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Crafting Rezepte</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Minecraft Crafting Rezepte</h1>
+    <main>
+        <div class="recipe">
+            <h2>Placeholder Recipe Name</h2>
+            <div class="crafting-grid">
+                <div class="grid-item">Ingredient</div>
+                <div class="grid-item"></div>
+                <div class="grid-item">Ingredient</div>
+                <div class="grid-item"></div>
+                <div class="grid-item">Ingredient</div>
+                <div class="grid-item"></div>
+                <div class="grid-item">Ingredient</div>
+                <div class="grid-item"></div>
+                <div class="grid-item">Ingredient</div>
+            </div>
+            <div class="recipe-result">
+                <p>Crafted Item: Placeholder</p>
+                <!-- <img src="placeholder.png" alt="Crafted Item Placeholder"> -->
+            </div>
+            <div class="ingredients-list">
+                <h3>Ingredients</h3>
+                <ul>
+                    <li>Placeholder Ingredient 1</li>
+                    <li>Placeholder Ingredient 2</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    <script>
+        const recipes = [
+            {
+                name: "Werkbank",
+                grid: ["Holzbretter", "Holzbretter", null, "Holzbretter", "Holzbretter", null, null, null, null],
+                ingredients: ["4x Holzbretter"],
+                result: "1x Werkbank"
+            },
+            {
+                name: "Fackel",
+                grid: [null, "Kohle", null, null, "Stock", null, null, null, null],
+                ingredients: ["1x Kohle oder Holzkohle", "1x Stock"],
+                result: "4x Fackel"
+            }
+        ];
 
-\f0\fs24 \cf0 <!DOCTYPE html>\
-<html lang="de">\
-<head>\
-    <meta charset="UTF-8">\
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
-    <title>Meine Webseite</title>\
-</head>\
-<body>\
-    <h1>Willkommen auf meiner Webseite!</h1>\
-    <p>Dies ist eine einfache Webseite, die auf meinem Server l\'e4uft.</p>\
-</body>\
-</html>}
+        function displayRecipes() {
+            const mainElement = document.querySelector('main');
+            mainElement.innerHTML = ''; // Clear existing content
+
+            recipes.forEach(recipeData => {
+                const recipeDiv = document.createElement('div');
+                recipeDiv.classList.add('recipe');
+
+                const nameH2 = document.createElement('h2');
+                nameH2.textContent = recipeData.name;
+                recipeDiv.appendChild(nameH2);
+
+                const craftingGridDiv = document.createElement('div');
+                craftingGridDiv.classList.add('crafting-grid');
+                recipeData.grid.forEach(item => {
+                    const gridItemDiv = document.createElement('div');
+                    gridItemDiv.classList.add('grid-item');
+                    gridItemDiv.textContent = item || ''; // Set text or empty string if null
+                    craftingGridDiv.appendChild(gridItemDiv);
+                });
+                recipeDiv.appendChild(craftingGridDiv);
+
+                const recipeResultDiv = document.createElement('div');
+                recipeResultDiv.classList.add('recipe-result');
+                const resultP = document.createElement('p');
+                resultP.textContent = `Crafted Item: ${recipeData.result}`;
+                recipeResultDiv.appendChild(resultP);
+                recipeDiv.appendChild(recipeResultDiv);
+
+                const ingredientsListDiv = document.createElement('div');
+                ingredientsListDiv.classList.add('ingredients-list');
+                const ingredientsH3 = document.createElement('h3');
+                ingredientsH3.textContent = 'Ingredients';
+                ingredientsListDiv.appendChild(ingredientsH3);
+                const ingredientsUl = document.createElement('ul');
+                recipeData.ingredients.forEach(ingredient => {
+                    const ingredientLi = document.createElement('li');
+                    ingredientLi.textContent = ingredient;
+                    ingredientsUl.appendChild(ingredientLi);
+                });
+                ingredientsListDiv.appendChild(ingredientsUl);
+                recipeDiv.appendChild(ingredientsListDiv);
+
+                mainElement.appendChild(recipeDiv);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', displayRecipes);
+    </script>
+</body>
+</html>
